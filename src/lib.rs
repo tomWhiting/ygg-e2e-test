@@ -27,6 +27,15 @@ impl Calculator {
         self
     }
 
+    /// Divide by a value. Returns None if divisor is zero.
+    pub fn div(&mut self, x: f64) -> Option<&mut Self> {
+        if x == 0.0 {
+            return None;
+        }
+        self.value /= x;
+        Some(self)
+    }
+
     /// Get the current result.
     pub fn result(&self) -> f64 {
         self.value
