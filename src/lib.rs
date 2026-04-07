@@ -21,6 +21,12 @@ impl Calculator {
         self
     }
 
+    /// Multiply by a value.
+    pub fn mul(&mut self, x: f64) -> &mut Self {
+        self.value *= x;
+        self
+    }
+
     /// Get the current result.
     pub fn result(&self) -> f64 {
         self.value
@@ -36,5 +42,12 @@ mod tests {
         let mut calc = Calculator::new();
         calc.add(10.0).sub(3.0);
         assert_eq!(calc.result(), 7.0);
+    }
+
+    #[test]
+    fn multiply() {
+        let mut calc = Calculator::new();
+        calc.add(5.0).mul(3.0);
+        assert_eq!(calc.result(), 15.0);
     }
 }
